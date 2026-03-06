@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Volunteer Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            min-height: 100vh;
+            color: white;
+        }
+        .navbar-custom {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+        }
+        .card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 15px;
+            color: white;
+        }
+        .card:hover {
+            transform: translateY(-3px);
+            transition: 0.3s;
+            background: rgba(255,255,255,0.1);
+        }
+        .badge-high {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+        .badge-medium {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+        }
+        .badge-low {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+        }
+        .btn-accept {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            padding: 8px 20px;
+            font-weight: bold;
+        }
+        .btn-complete {
+            background: linear-gradient(135deg, #2980b9, #3498db);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            padding: 8px 20px;
+            font-weight: bold;
+        }
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-left: 4px solid #e74c3c;
+            padding-left: 15px;
+            margin-bottom: 20px;
+        }
+        .stat-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar-custom d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0"><i class="fas fa-hands-helping me-2 text-danger"></i>Volunteer Dashboard</h4>
+    <div>
+        <span class="me-3"><i class="fas fa-user me-1"></i>{{ request.user.username }}</span>
+        <a href="/logout/" class="btn btn-outline-light btn-sm">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- Stats Row -->
+    <div class="row mb-4">
+        <div class="col-md-4 mb-3">
+            <div class="stat-card">
+                <div class="stat-number text-warning">{{ pending_requests.count }}</div>
+                <div>Pending Requests</div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="stat-card">
+                <div class="stat-number text-primary">{{ accepted_requests.count }}</div>
+                <div>My Accepted Requests</div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="stat-card">
+                <div class="stat-number text-success">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div>Welcome, {{ request.user.username }}!</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pending Requests -->
+    <div class="section-title">
+        <i class="fas fa-exclamation-circle text-warning me-2"></i>Pending Help Requests
+    </div>
+
+    {% if pending_requests %}
+        {% for req in pending_requests %}
+        <div class="card mb-3 p-3">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <!-- Category and Priority -->
+                    <h5>
+                        {% if req.category == 'Rescue' %}<i class="fas fa-life-ring text-danger me-2"></i>
+                        {% elif req.category == 'Food' %}<i class="fas fa-utensils text-warning me-2"></i>
+                        {% elif req.category == 'Medical' %}<i class="fas fa-heartbeat text-danger me-2"></i>
+                        {% elif req.category == 'Shelter' %}<i class="fas fa-home text-info me-2"></i>
+                        {% endif %}
+                        {{ req.category }}
+                        <span class="badge badge-{{ req.priority|lower }} ms-2">{{ req.priority }} Priority</span>
+                    </h5>
+
+                    <!-- Description -->
+                    <p class="mb-2 text-white-50">{{ req.description }}</p>
+
+                    <!-- Phone -->
+                    {% if req.phone_number %}
+                    <p class="mb-2"><i class="fas fa-phone me-2 text-success"></i>{{ req.phone_number }}</p>
+                    {% endif %}
+
+                    <!-- Location -->
+                    <p class="mb-2">
+                        <i class="fas fa-map-marker-alt me-2 text-danger"></i>
+                        <a href="{{ req.get_maps_url }}" target="_blank" class="text-info">View on Google Maps</a>
+                    </p>
+
+                    <!-- Time -->
+                    <small class="text-white-50">
+                        <i class="fas fa-clock me-1"></i>Submitted: {{ req.created_at }}
+                    </small>
+                </div>
+
+                <!-- Accept Button -->
+                <div class="ms-3">
+                    <a href="/accept/{{ req.id }}/" class="btn btn-accept">
+                        <i class="fas fa-check me-1"></i>Accept
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="alert alert-success">
+            <i class="fas fa-check-circle me-2"></i>No pending requests right now. Great job!
+        </div>
+    {% endif %}
+
+    <!-- My Accepted Requests -->
+    {% if accepted_requests %}
+    <div class="section-title mt-5">
+        <i class="fas fa-tasks text-primary me-2"></i>My Accepted Requests
+    </div>
+    {% for req in accepted_requests %}
+    <div class="card mb-3 p-3">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h5>{{ req.category }} — {{ req.user.username }}</h5>
+                <p class="mb-1 text-white-50">{{ req.description }}</p>
+                <a href="{{ req.get_maps_url }}" target="_blank" class="text-info">
+                    <i class="fas fa-map-marker-alt me-1"></i>View Location
+                </a>
+            </div>
+            <a href="/complete/{{ req.id }}/" class="btn btn-complete">
+                <i class="fas fa-check-double me-1"></i>Mark Complete
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+    {% endif %}
+
+</div>
+</body>
+</html>

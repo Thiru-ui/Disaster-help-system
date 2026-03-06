@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Submit Help Request</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        .card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            color: white;
+        }
+        .form-control, .form-select {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+            color: white;
+            padding: 12px;
+        }
+        .form-control:focus, .form-select:focus {
+            background: rgba(255,255,255,0.15);
+            border-color: #e74c3c;
+            color: white;
+            box-shadow: 0 0 0 0.2rem rgba(231,76,60,0.25);
+        }
+        .form-control::placeholder {
+            color: rgba(255,255,255,0.4);
+        }
+        .form-label {
+            color: rgba(255,255,255,0.8);
+            font-weight: 500;
+        }
+        .form-select option {
+            background: #1a1a2e;
+            color: white;
+        }
+        .btn-submit {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            border: none;
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            width: 100%;
+        }
+        .btn-submit:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(231,76,60,0.4);
+            color: white;
+        }
+        .logo-circle {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+        }
+        .priority-high { border-left: 4px solid #e74c3c !important; }
+        .priority-medium { border-left: 4px solid #f39c12 !important; }
+        .priority-low { border-left: 4px solid #27ae60 !important; }
+        .location-btn {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            border-radius: 10px;
+            padding: 10px;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        .location-btn:hover {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card p-4">
+                <div class="card-body">
+
+                    <!-- Header -->
+                    <div class="logo-circle">
+                        <i class="fas fa-exclamation-triangle fa-2x text-white"></i>
+                    </div>
+                    <h3 class="text-center fw-bold mb-1">Submit Help Request</h3>
+                    <p class="text-center mb-4" style="color: rgba(255,255,255,0.5)">
+                        Fill in your details and we will find help for you
+                    </p>
+
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <!-- Category -->
+                        <div class="mb-3">
+                            <label class="form-label">
+                                <i class="fas fa-tag me-2 text-warning"></i>Category
+                            </label>
+                            <select name="category" class="form-select">
+                                <option value="Rescue">🆘 Rescue</option>
+                                <option value="Food">🍲 Food</option>
+                                <option value="Medical">🏥 Medical</option>
+                                <option value="Shelter">🏠 Shelter</option>
+                            </select>
+                        </div>
+
+                        <!-- Priority -->
+                        <div class="mb-3">
+                            <label class="form-label">
+                                <i class="fas fa-flag me-2 text-danger"></i>Priority Level
+                            </label>
+                            <select name="priority" class="form-select">
+                                <option value="High">🔴 High — Life threatening</option>
+                                <option value="Medium" selected>🟡 Medium — Need help soon</option>
+                                <option value="Low">🟢 Low — Not urgent</option>
+                            </select>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="mb-3">
+                            <label class="form-label">
+                                <i class="fas fa-comment me-2 text-info"></i>Describe Your Situation
+                            </label>
+                            <textarea name="description" class="form-control" rows="3"
+                                placeholder="Example: I am trapped in my house, water level is rising..."></textarea>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="mb-3">
+                            <label class="form-label">
+                                <i class="fas fa-phone me-2 text-success"></i>Phone Number
+                            </label>
+                            <input type="text" name="phone_number" class="form-control"
+                                placeholder="Enter your phone number">
+                        </div>
+
+                        <!-- Location -->
+                        <div class="mb-3">
+                            <label class="form-label">
+                                <i class="fas fa-map-marker-alt me-2 text-danger"></i>Your Location
+                            </label>
+                            <button type="button" class="location-btn" onclick="getLocation()">
+                                <i class="fas fa-crosshairs me-2"></i>Get My Current Location Automatically
+                            </button>
+                            <div class="row">
+                                <div class="col-6">
+                                    <input type="text" name="latitude" id="latitude" class="form-control"
+                                        placeholder="Latitude e.g. 21.2514">
+                                </div>
+                                <div class="col-6">
+                                    <input type="text" name="longitude" id="longitude" class="form-control"
+                                        placeholder="Longitude e.g. 81.6296">
+                                </div>
+                            </div>
+                            <small style="color: rgba(255,255,255,0.4)">
+                                Click the button above to auto-fill your location
+                            </small>
+                        </div>
+
+                        <button type="submit" class="btn-submit mt-3">
+                            <i class="fas fa-paper-plane me-2"></i>Submit Help Request
+                        </button>
+                    </form>
+
+                    <p class="text-center mt-3">
+                        <a href="/my-requests/" style="color: rgba(255,255,255,0.5)">
+                            <i class="fas fa-list me-1"></i>View My Requests
+                        </a>
+                    </p>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Auto Location Script -->
+<script>
+function getLocation() {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function(position) {
+            document.getElementById('latitude').value = position.coords.latitude;
+            document.getElementById('longitude').value = position.coords.longitude;
+        });
+    } else {
+        alert('Geolocation is not supported by your browser');
+    }
+}
+</script>
+
+</body>
+</html>

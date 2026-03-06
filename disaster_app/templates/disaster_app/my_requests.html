@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Help Requests</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            min-height: 100vh;
+            color: white;
+        }
+        .navbar-custom {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+        }
+        .card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 15px;
+            color: white;
+            margin-bottom: 20px;
+        }
+        .bot-message {
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 15px;
+            border-left: 4px solid;
+        }
+        .bot-warning {
+            background: rgba(243,156,18,0.1);
+            border-color: #f39c12;
+        }
+        .bot-info {
+            background: rgba(52,152,219,0.1);
+            border-color: #3498db;
+        }
+        .bot-primary {
+            background: rgba(41,128,185,0.1);
+            border-color: #2980b9;
+        }
+        .bot-success {
+            background: rgba(39,174,96,0.1);
+            border-color: #27ae60;
+        }
+        .seen-badge {
+            font-size: 0.8rem;
+            padding: 5px 10px;
+            border-radius: 20px;
+        }
+        .status-pending {
+            background: rgba(243,156,18,0.2);
+            color: #f39c12;
+            border: 1px solid #f39c12;
+        }
+        .status-accepted {
+            background: rgba(52,152,219,0.2);
+            color: #3498db;
+            border: 1px solid #3498db;
+        }
+        .status-completed {
+            background: rgba(39,174,96,0.2);
+            color: #27ae60;
+            border: 1px solid #27ae60;
+        }
+        .btn-new {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            padding: 10px 25px;
+            font-weight: bold;
+        }
+        .priority-high { color: #e74c3c; }
+        .priority-medium { color: #f39c12; }
+        .priority-low { color: #27ae60; }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar-custom d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0">
+        <i class="fas fa-hands-helping me-2 text-danger"></i>Disaster Help System
+    </h4>
+    <div>
+        <span class="me-3"><i class="fas fa-user me-1"></i>{{ request.user.username }}</span>
+        <a href="/logout/" class="btn btn-outline-light btn-sm">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4><i class="fas fa-list me-2 text-warning"></i>My Help Requests</h4>
+        <a href="/submit/" class="btn btn-new">
+            <i class="fas fa-plus me-2"></i>New Request
+        </a>
+    </div>
+
+    {% if requests %}
+        {% for req in requests %}
+        <div class="card p-4">
+
+            <!-- Top Row — Category, Priority, Status -->
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <h5>
+                        {% if req.category == 'Rescue' %}<i class="fas fa-life-ring text-danger me-2"></i>
+                        {% elif req.category == 'Food' %}<i class="fas fa-utensils text-warning me-2"></i>
+                        {% elif req.category == 'Medical' %}<i class="fas fa-heartbeat text-danger me-2"></i>
+                        {% elif req.category == 'Shelter' %}<i class="fas fa-home text-info me-2"></i>
+                        {% endif %}
+                        {{ req.category }}
+                    </h5>
+                    <span class="priority-{{ req.priority|lower }}">
+                        <i class="fas fa-flag me-1"></i>{{ req.priority }} Priority
+                    </span>
+                </div>
+
+                <!-- Status Badge -->
+                <div class="text-end">
+                    <span class="seen-badge status-{{ req.status|lower }}">
+                        {% if req.status == 'Pending' %}<i class="fas fa-clock me-1"></i>
+                        {% elif req.status == 'Accepted' %}<i class="fas fa-check me-1"></i>
+                        {% else %}<i class="fas fa-check-double me-1"></i>
+                        {% endif %}
+                        {{ req.status }}
+                    </span>
+
+                    <!-- Seen Status -->
+                    <div class="mt-2">
+                        {% if req.is_seen %}
+                        <small class="text-info">
+                            <i class="fas fa-eye me-1"></i>Seen by volunteer
+                        </small>
+                        {% else %}
+                        <small class="text-white-50">
+                            <i class="fas fa-eye-slash me-1"></i>Not yet seen
+                        </small>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <hr style="border-color: rgba(255,255,255,0.1);">
+
+            <!-- Description -->
+            <p class="text-white-50 mb-2">
+                <i class="fas fa-comment me-2"></i>{{ req.description }}
+            </p>
+
+            <!-- Phone -->
+            {% if req.phone_number %}
+            <p class="mb-2">
+                <i class="fas fa-phone me-2 text-success"></i>{{ req.phone_number }}
+            </p>
+            {% endif %}
+
+            <!-- Location -->
+            <p class="mb-2">
+                <i class="fas fa-map-marker-alt me-2 text-danger"></i>
+                <a href="{{ req.get_maps_url }}" target="_blank" class="text-info">
+                    View on Google Maps
+                </a>
+            </p>
+
+            <!-- Time -->
+            <small class="text-white-50">
+                <i class="fas fa-clock me-1"></i>Submitted: {{ req.created_at }}
+            </small>
+
+            <!-- BOT MESSAGE -->
+            <div class="bot-message bot-{{ req.bot.color }}">
+                <strong>{{ req.bot.icon }} Bot Update:</strong>
+                <p class="mb-0 mt-1">{{ req.bot.message }}</p>
+            </div>
+
+        </div>
+        {% endfor %}
+
+    {% else %}
+        <div class="text-center mt-5">
+            <i class="fas fa-inbox fa-4x text-white-50 mb-3"></i>
+            <h5 class="text-white-50">No requests submitted yet</h5>
+            <a href="/submit/" class="btn btn-new mt-3">Submit Your First Request</a>
+        </div>
+    {% endif %}
+
+</div>
+</body>
+</html>
