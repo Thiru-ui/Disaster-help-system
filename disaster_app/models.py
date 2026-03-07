@@ -4,6 +4,65 @@ from django.db import models
 from django.db import models
 from django.contrib.auth.models import User
 
+class UserProfile(models.Model):
+    ROLE_CHOICES = [
+        ('victim', 'Victim'),
+        ('volunteer', 'Volunteer'),
+    ]
+    BADGE_CHOICES = [
+        ('Bronze', 'Bronze'),
+        ('Silver', 'Silver'),
+        ('Gold', 'Gold'),
+        ('Platinum', 'Platinum'),
+    ]
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    role = models.CharField(max_length=20, choices=ROLE_CHOICES, default='victim')
+    phone = models.CharField(max_length=15, blank=True)
+    address = models.TextField(blank=True)
+    
+    # Volunteer specific fields
+    volunteer_id = models.CharField(max_length=20, blank=True, unique=True, null=True)
+    is_verified = models.BooleanField(default=False)
+    badge = models.CharField(max_length=20, choices=BADGE_CHOICES, default='Bronze')
+    organization = models.CharField(max_length=100, blank=True)
+    
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.user.username} - {self.role}"
+
+    def is_volunteer(self):
+        return self.role == 'volunteer'
+
+    def is_victim(self):
+        return self.role == 'victim'
+
+    def get_badge_color(self):
+        colors = {
+            'Bronze': '#cd7f32',
+            'Silver': '#95a5a6',
+            'Gold': '#f39c12',
+            'Platinum': '#3498db',
+        }
+        return colors.get(self.badge, '#cd7f32')
+
+    def update_badge(self):
+        completed = HelpRequest.objects.filter(
+            accepted_by=self.user,
+            status='Completed'
+        ).count()
+        if completed >= 20:
+            self.badge = 'Platinum'
+        elif completed >= 10:
+            self.badge = 'Gold'
+        elif completed >= 5:
+            self.badge = 'Silver'
+        else:
+            self.badge = 'Bronze'
+        self.save()
+
+
+
 class HelpRequest(models.Model):
     CATEGORY_CHOICES = [
         ('Rescue', 'Rescue'),

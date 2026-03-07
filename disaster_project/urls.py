@@ -19,13 +19,19 @@ from django.urls import path
 from disaster_app import views
 
 urlpatterns = [
-     path('admin/', admin.site.urls),
-    path('', views.user_login, name='login'),
+    path('admin/', admin.site.urls),
+    path('', views.home, name='home'),
+    path('login/', views.user_login, name='login'),
     path('register/', views.register, name='register'),
     path('logout/', views.user_logout, name='logout'),
     path('submit/', views.submit_request, name='submit_request'),
     path('my-requests/', views.my_requests, name='my_requests'),
     path('volunteer/', views.volunteer_dashboard, name='volunteer_dashboard'),
+    path('volunteer/login/', views.volunteer_login, name='volunteer_login'),
+    path('volunteer/pending/', views.volunteer_pending, name='volunteer_pending'),
+    path('volunteer/profile/', views.volunteer_profile, name='volunteer_profile'),
     path('accept/<int:request_id>/', views.accept_request, name='accept_request'),
     path('complete/<int:request_id>/', views.complete_request, name='complete_request'),
+    path('statistics/', views.statistics, name='statistics'),
+    path('helpline/', views.helpline, name='helpline'),
 ]

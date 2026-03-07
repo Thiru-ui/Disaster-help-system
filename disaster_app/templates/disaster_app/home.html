@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disaster Help System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            min-height: 100vh;
+            color: white;
+        }
+        .navbar-custom {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .hero-section {
+            text-align: center;
+            padding: 80px 20px 50px;
+        }
+        .hero-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            box-shadow: 0 10px 40px rgba(231,76,60,0.4);
+        }
+        .hero-title {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 50px;
+        }
+
+        /* Role Cards */
+        .role-section {
+            padding: 20px 0 60px;
+        }
+        .role-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: 0.3s;
+            height: 100%;
+        }
+        .role-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .victim-card:hover {
+            border-color: #e74c3c;
+            background: rgba(231,76,60,0.1);
+        }
+        .volunteer-card:hover {
+            border-color: #27ae60;
+            background: rgba(39,174,96,0.1);
+        }
+        .role-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        .role-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .role-description {
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        .btn-victim {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            border: none;
+            border-radius: 10px;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s;
+        }
+        .btn-victim:hover {
+            transform: scale(1.05);
+            color: white;
+            box-shadow: 0 5px 20px rgba(231,76,60,0.4);
+        }
+        .btn-volunteer {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            border: none;
+            border-radius: 10px;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s;
+        }
+        .btn-volunteer:hover {
+            transform: scale(1.05);
+            color: white;
+            box-shadow: 0 5px 20px rgba(39,174,96,0.4);
+        }
+
+        /* Features */
+        .features-section {
+            background: rgba(255,255,255,0.03);
+            padding: 50px 20px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        .feature-item {
+            text-align: center;
+            padding: 20px;
+        }
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        .feature-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .feature-desc {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+        }
+
+        /* Stats */
+        .stats-section {
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .stat-item {
+            padding: 20px;
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #e74c3c;
+        }
+        .stat-label {
+            color: rgba(255,255,255,0.5);
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar-custom d-flex justify-content-between align-items-center">
+    <div>
+        <i class="fas fa-hands-helping text-danger me-2"></i>
+        <span class="fw-bold">Disaster Help System</span>
+    </div>
+    <div>
+        <a href="/login/" class="btn btn-outline-light btn-sm me-2">
+            <i class="fas fa-sign-in-alt me-1"></i>Login
+        </a>
+        <a href="/register/" class="btn btn-danger btn-sm">
+            <i class="fas fa-user-plus me-1"></i>Register
+        </a>
+    </div>
+</div>
+
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="hero-icon">
+        <i class="fas fa-hands-helping fa-3x text-white"></i>
+    </div>
+    <h1 class="hero-title">Disaster Help System</h1>
+    <p class="hero-subtitle">
+        Connecting disaster victims with volunteers in real time.<br>
+        Fast. Organized. Life-saving.
+    </p>
+</div>
+
+<!-- Role Cards -->
+<div class="role-section">
+    <div class="container">
+        <h4 class="text-center mb-4" style="color: rgba(255,255,255,0.6)">
+            How would you like to continue?
+        </h4>
+        <div class="row justify-content-center g-4">
+
+            <!-- Victim Card -->
+            <div class="col-md-5">
+                <div class="role-card victim-card">
+                    <div class="role-icon">🆘</div>
+                    <div class="role-title">I Need Help</div>
+                    <p class="role-description">
+                        Are you affected by a disaster? Submit a help request and our volunteers will reach you as soon as possible.
+                    </p>
+                    <div class="mb-3">
+                        <small style="color: rgba(255,255,255,0.4)">
+                            <i class="fas fa-check me-1 text-success"></i>Rescue requests<br>
+                            <i class="fas fa-check me-1 text-success"></i>Food and water<br>
+                            <i class="fas fa-check me-1 text-success"></i>Medical help<br>
+                            <i class="fas fa-check me-1 text-success"></i>Shelter assistance
+                        </small>
+                    </div>
+                    <a href="/login/" class="btn-victim me-2">
+                        <i class="fas fa-sign-in-alt me-2"></i>Login
+                    </a>
+                    <a href="/register/" class="btn-victim">
+                        <i class="fas fa-user-plus me-2"></i>Register
+                    </a>
+                </div>
+            </div>
+
+            <!-- Volunteer Card -->
+            <div class="col-md-5">
+                <div class="role-card volunteer-card">
+                    <div class="role-icon">🤝</div>
+                    <div class="role-title">I Want to Help</div>
+                    <p class="role-description">
+                        Are you a volunteer or NGO worker? View pending requests and help people affected by disasters in your area.
+                    </p>
+                    <div class="mb-3">
+                        <small style="color: rgba(255,255,255,0.4)">
+                            <i class="fas fa-check me-1 text-success"></i>View all requests<br>
+                            <i class="fas fa-check me-1 text-success"></i>Accept and respond<br>
+                            <i class="fas fa-check me-1 text-success"></i>Google Maps navigation<br>
+                            <i class="fas fa-check me-1 text-success"></i>Track your impact
+                        </small>
+                    </div>
+                    <a href="/volunteer/login/" class="btn-volunteer me-2">
+                        <i class="fas fa-shield-alt me-2"></i>Volunteer Login
+                    </a>
+                    <a href="/register/" class="btn-volunteer">
+                        <i class="fas fa-user-plus me-2"></i>Register
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Features -->
+<div class="features-section">
+    <div class="container">
+        <h4 class="text-center mb-4 fw-bold">Why Use This System?</h4>
+        <div class="row">
+            <div class="col-md-3 col-6">
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-title">Fast Response</div>
+                    <div class="feature-desc">Requests reach volunteers instantly</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="feature-item">
+                    <div class="feature-icon">📍</div>
+                    <div class="feature-title">GPS Location</div>
+                    <div class="feature-desc">Auto detect your location</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="feature-item">
+                    <div class="feature-icon">🤖</div>
+                    <div class="feature-title">Live Updates</div>
+                    <div class="feature-desc">Bot messages keep you informed</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="feature-item">
+                    <div class="feature-icon">🛡️</div>
+                    <div class="feature-title">Secure</div>
+                    <div class="feature-desc">Role based access control</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Mobile Bottom Navigation -->
+<style>
+    .mobile-nav {
+        display: none;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(15,15,30,0.95);
+        backdrop-filter: blur(20px);
+        border-top: 1px solid rgba(255,255,255,0.1);
+        padding: 8px 0 12px;
+        z-index: 999;
+    }
+    .mobile-nav-inner {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+    }
+    .mobile-nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-decoration: none;
+        color: rgba(255,255,255,0.4);
+        font-size: 0.7rem;
+        gap: 4px;
+        transition: 0.2s;
+        padding: 5px 15px;
+        border-radius: 10px;
+    }
+    .mobile-nav-item.active,
+    .mobile-nav-item:hover {
+        color: white;
+    }
+    .mobile-nav-item i {
+        font-size: 1.3rem;
+    }
+    .mobile-nav-item.sos-btn {
+        background: linear-gradient(135deg, #e74c3c, #c0392b);
+        color: white;
+        border-radius: 15px;
+        padding: 8px 20px;
+        margin-top: -20px;
+        box-shadow: 0 5px 20px rgba(231,76,60,0.5);
+    }
+    @media (max-width: 768px) {
+        .mobile-nav { display: block; }
+        body { padding-bottom: 80px; }
+        .navbar-custom { padding: 12px 15px; }
+    }
+</style>
+
+<div class="mobile-nav">
+    <div class="mobile-nav-inner">
+        <a href="/" class="mobile-nav-item">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="/my-requests/" class="mobile-nav-item">
+            <i class="fas fa-list"></i>
+            <span>Requests</span>
+        </a>
+        <a href="/submit/" class="mobile-nav-item sos-btn">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span>SOS</span>
+        </a>
+        <a href="/helpline/" class="mobile-nav-item">
+            <i class="fas fa-phone"></i>
+            <span>Helpline</span>
+        </a>
+        <a href="/logout/" class="mobile-nav-item">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Logout</span>
+        </a>
+    </div>
+</div>
+</body>
+</html>
